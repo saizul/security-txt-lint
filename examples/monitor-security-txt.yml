@@ -1,0 +1,21 @@
+# Copy to .github/workflows/ in your own repository.
+# Fails weekly (and opens a red X) when a security.txt is broken or close to expiring.
+name: security.txt
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "security-txt-lint @ git+https://github.com/saizul/security-txt-lint@v0.1.0"
+      - run: security-txt-lint check example.com example.org --warn-expiry-days 45 --strict

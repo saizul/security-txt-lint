@@ -1,0 +1,11 @@
+# security.txt for example.com
+# Lint it: security-txt-lint check examples/security.txt
+Contact: mailto:security@example.com
+Contact: https://example.com/security/report
+Expires: 2027-05-31T00:00:00Z
+Encryption: https://example.com/.well-known/pgp-key.txt
+Acknowledgments: https://example.com/security/hall-of-fame
+Policy: https://example.com/security/policy
+Hiring: https://example.com/jobs
+Canonical: https://example.com/.well-known/security.txt
+Preferred-Languages: en, bn

@@ -1,0 +1,8 @@
+Contact: security@example.com
+Contact: http://example.com/report
+Expires: 2024-12-31
+Expires: 2025-12-31T00:00:00Z
+Encryption: -----BEGIN PGP PUBLIC KEY BLOCK-----
+Acknowledgements: https://example.com/thanks
+Preferred-Languages: English
+Policy : https://example.com/policy

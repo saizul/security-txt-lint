@@ -1,0 +1,22 @@
+# Lint the security.txt committed in your repository on every pull request.
+name: Lint security.txt
+
+on:
+  pull_request:
+    paths: ["public/.well-known/security.txt"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "security-txt-lint @ git+https://github.com/saizul/security-txt-lint@v0.1.0"
+      - run: >
+          security-txt-lint check public/.well-known/security.txt
+          --url https://example.com/.well-known/security.txt --strict
